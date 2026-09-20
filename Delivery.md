@@ -31,7 +31,7 @@ Objects use this structure:
 <R2_PREFIX>/<task-id>/<relative-path>
 ```
 
-Files of roughly 67 MB or larger use multipart upload with roughly 34 MB
+Files of 64 MiB (roughly 67 MB) or larger use multipart upload with 16 MiB
 parts. Active multipart uploads are aborted when a task is cancelled or fails.
 
 Each uploaded object stores metadata describing:

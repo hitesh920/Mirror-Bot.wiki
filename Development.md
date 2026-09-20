@@ -14,11 +14,16 @@ python -m pip install -r requirements-dev.txt
 python -m pytest -q
 python -m ruff check .
 python -m ruff format --check .
+python -m pip_audit -r requirements.lock
 python -m compileall -q mirrorbot scripts
 bash -n start.sh
 docker compose config
 docker compose build bot
 ```
+
+CI runs the lint, formatting, test, compilation, shell, and dependency-audit
+checks. A separate container job validates Compose, builds the runtime image,
+checks Deno, and imports the installed Python runtime packages.
 
 When local dependencies are undesirable, run validation in an isolated Python
 3.12 Docker container or on a non-production VPS workspace.
@@ -61,8 +66,10 @@ A release is ready when:
 - Ruff lint and formatting pass.
 - Python compilation passes.
 - `start.sh` syntax passes.
+- The locked dependency audit passes.
 - Compose configuration validates.
 - The Docker image builds.
+- The container runtime smoke checks pass.
 - A small affected transfer succeeds.
 - Cancellation and failure clean up correctly.
 - Active production transfers are finished before recreation.

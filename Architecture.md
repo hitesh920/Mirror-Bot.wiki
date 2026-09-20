@@ -58,13 +58,13 @@ recovery removes abandoned workspaces left by an unclean container stop.
 
 ### Explicit task state
 
-A task moves through named phases such as:
+A task moves through these named phases as applicable:
 
 - `queued`
 - `fetching metadata`
 - `selecting`
 - `downloading`
-- `processing`
+- `preparing`
 - `scanning`
 - `extracting`
 - `archiving`

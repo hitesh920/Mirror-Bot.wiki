@@ -4,24 +4,27 @@ These are recommended improvements rather than committed release dates.
 
 ## Reliability automation
 
-The current CI runs Ruff and pytest. Useful additions include:
+CI now runs Ruff, pytest, Python compilation, shell syntax checks, a locked
+dependency audit, Compose validation, and a container build with runtime smoke
+checks. Dependabot monitors Python, GitHub Actions, and Docker dependencies.
 
-- Python compilation and shell syntax checks.
-- Compose validation and a Docker image build.
-- Secret scanning and dependency vulnerability checks.
+Useful remaining additions include:
+
+- Secret scanning.
 - A container health check that verifies both the bot and qBittorrent.
 
 ## Upload management
 
-Add `/uploads` or `/recent` with:
+`/search *` already lists current uploads newest-first, groups folder uploads,
+shows file or folder type and total size, and reuses stored download links.
 
-- Latest uploads grouped by task.
-- File or folder type and total size.
+Extend that workflow with:
+
 - Remaining retention time.
-- Stored download links.
-- Confirmed delete actions.
+- Inline, confirmed delete actions.
 
-The command should reuse stored links and never generate replacements.
+Any richer `/uploads` or `/recent` view should keep the same stored-link
+behavior and never generate replacements.
 
 ## Resumable R2 multipart uploads
 
